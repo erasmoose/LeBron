@@ -1,0 +1,501 @@
+<html>
+  <head>
+    <title>CinemAPE</title>
+    <style type="text/css">
+    html{scroll-behavior: smooth;}
+      body{max-width: 1080px;
+        min-width: 500px;
+        margin: 10px auto;
+        font-family: Arial, sans-serif;
+        background-color: #121212;
+        color: #ffffff;}
+      h1.title{
+        text-align: center;
+        font-size: 500%;
+        margin: 20px 0;
+        font-family: Goudy Handtooled;}
+      h2{
+        font-size: 180%;
+        margin: 20px 0;
+        border-bottom: 2px solid #B91C1C;
+        padding-bottom: 10px;}
+      div.navbar{border:solid 0.1px black;
+        margin-left:50px;margin-right:50px;
+        width: 100%;
+        margin: 0 auto;
+        font-family: Goudy Handtooled;
+        border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px;border-top-left-radius:10px;}
+      li.atas{display: inline;
+         margin: 50px;
+         padding: 10px;
+         font-family: Goudy Handtooled; color: white; font-size: 120%;}
+      ul.info{color:white;
+        text-align: center;
+        padding-top: 10px;padding-bottom: 10px;
+        font-family: Arial, Verdana, sans-serif;
+        margin-bottom: 10px;}
+      a:visited{color: white;}
+      a:hover{color: #B91C1C}
+      a:link{color: white;}
+      div.okei{
+        position: relative;
+        height: 500px;
+        background-size: cover;
+        background-position: center;
+        margin-bottom: 30px;
+        display: flex;
+        align-items: flex-end;
+        margin-top: 10px;
+        border-top-right-radius: 10px; border-bottom-right-radius: 10px; border-bottom-left-radius: 10px;border-top-left-radius:10px;}
+    div.didalemlain{
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-image: linear-gradient(to top, #121212 10%, rgba(18, 18, 18, 0.7) 50%, rgba(18, 18, 18, 0.4) 100%);}
+      div.didalem{
+        position: relative;
+        max-width: 500px;
+        padding: 30px;}
+      span.now-showing{
+        display: inline-block;
+        background-color: #B91C1C;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 20px;
+        margin-bottom: 3px;
+        font-weight: bold;}
+      span.genre{
+        display: inline-block;
+        background-color: rgba(15, 118, 110, 0.3);
+        border: 1px solid #1E2729;
+        padding: 4px 8px;
+        margin: 5px 5px 5px 0;
+        border-radius: 4px;
+        font-size: 12px;}
+        input.search{
+          flex: 1;
+          min-width: 200px;
+          padding: 10px;
+          background-color: #1e1e1e;
+          border: 1px solid #363636;
+          color: white;
+          border-radius: 4px;}
+        button.book{
+          background-color: #B91C1C;
+          color: white;
+          border: none;
+          padding: 8px 16px;
+          border-radius: 4px;
+          margin-top: 10px;
+          cursor: pointer;
+          font-weight: bold;}
+        button.book:hover{
+          background-color: #881d1d;}
+        button.watchtrailer{background-color: transparent; border: 1px solid #EAB308; color: #EAB308; padding: 8px 16px; border-radius: 4px; margin-left: 10px; cursor: pointer;}
+          button.watchtrailer:hover{
+            background-color: #881d1d;}
+        ul.movies{
+          list-style: none;
+          padding: 0;
+          display: flex;
+          justify-content: space-between}
+        li.movie{
+          width: 23%;
+          margin-bottom: 30px;
+          background-color: #1a1a1a;
+          border-radius: 8px;}
+        div.movie-poster{
+          position: relative;
+          height: 300px}
+        div.movie-details{
+          padding: 15px;}
+        img.poster{
+          width: 100%;
+          height: 100%;
+          object-fit: cover;}
+        div.rating{
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background-color: #EAB308;
+          color: #121212;
+          padding: 5px 8px;
+          border-radius: 4px;
+          font-weight: bold;}
+        div.coming-soon{
+          margin: 30px 0;
+          padding-bottom: 20px;}
+        div.coming-soon-card{
+          display: inline-block;
+          width: 200px;
+          margin-right: 20px;
+          background-color: #1a1a1a;
+          border-radius: 8px;
+          vertical-align: top;}
+        div.theater-card{
+          background-color: #1a1a1a;
+          padding: 20px;
+          border-radius: 8px;
+          margin-bottom: 20px;}
+        ul.terakhir{
+          text-align: center;
+          background-color: #0c0c0c;
+          padding: 20px 0;
+          margin: 30px 0 0 0;}
+        li.terakhir{
+          color: #777;
+          list-style: none;}
+        div.content {
+          padding: 20px}
+        li.atas{
+          display: inline;
+          margin: 0 20px;
+          padding: 10px;
+          font-family: arial;
+          color: white}
+        ul.info{
+          color: white;
+          text-align: center;
+          text-decoration: none;
+          padding: 20px 0;
+          background-color: #0c0c0c;
+          margin: 0;}
+        a{
+          color: white;
+          text-decoration: none;
+          cursor: pointer;}
+        a:hover{
+          text-decoration: underline;
+          color: #B91C1C;}
+        div.offers{
+          display: flex;
+          flex-wrap: wrap;
+          gap: 20px;
+          margin-bottom: 40px;}
+        div.offer{
+          flex: 1 0 calc(50% - 20px);
+          min-width: 300px;
+          position: relative;
+          height: 250px;
+          border-radius: 8px;
+          overflow: hidden}
+        div.offer-overlay{
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 20%, rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0.3) 100%);
+          padding: 20px;
+          display: flex;
+          flex-direction: column;
+          justify-content: flex-end;}
+        span.ses{
+          display: inline-block;
+          padding: 5px 10px;
+          border-radius: 20px;
+          font-weight: bold;
+          font-size: 12px;
+          margin-bottom: 10px;
+          width: fit-content}
+        div.offer-cards{
+          display: flex;
+          flex-wrap: wrap;
+          gap: 20px;}
+        div.offer-card{
+          flex: 1 0 300px;
+          background-color: #1a1a1a;
+          border-radius: 8px;
+          overflow: hidden;}
+        div.card-header{
+          padding: 15px 20px;
+          border-bottom: 1px solid #333;}
+        div.card-body{
+          padding: 20px;}
+        div.card-footer{
+          padding: 15px 20px;
+          border-top: 1px solid #333;
+          text-align: center;}
+        button.learn-more{
+          background-color: #B91C1C;
+          color: white;
+          border: none;
+          padding: 8px 16px;
+          border-radius: 4px;
+          cursor: pointer;
+          font-weight: bold;
+          width: 100%;}
+        div.membership-section{
+          background-color: #1a1a1a;
+          border-radius: 8px;
+          overflow: hidden;
+          margin: 40px 0;}
+        div.membership-content{
+          display: flex;
+          flex-wrap: wrap;}
+        div.membership-info{
+          flex: 1 0 300px;
+          padding: 30px;}
+        div.membership-image{
+          flex: 1 0 300px;
+          height: 400px;
+          background-size: cover;
+          background-position: center;}
+        div.membership-benefit{
+          display: flex;
+          margin-bottom: 10px;
+          align-items: flex-start;}
+        div.newsletter{
+          text-align: center;
+          padding: 30px 0;
+          border-top: 1px solid #333}
+        input.email{
+          padding: 10px;
+          width: 100%;
+          max-width: 300px;
+          background-color: #1e1e1e;
+          border: 1px solid #363636;
+          color: white;
+          border-radius: 4px;}
+        form.last{display: flex; max-width: 500px; margin: 0 auto; gap: 10px; flex-wrap: wrap;}
+    </style>
+  </head>
+  <body>
+    <div id="top">
+    <h1 class="title">CINEM<span style="color: #EAB308;">APE</span></h1>
+  </div>
+    <div class="navbar">
+      <ul class="info">
+        <li class="atas"><a href="#top">HOME</a></li>
+        <li class="atas"><a href="#movies">NOW SHOWING</a></li>
+        <li class="atas"><a href="#movies2">COMING SOON</a></li>
+        <li class="atas"><a href="#offers">OFFERS</a></li>
+      </ul>
+    </div>
+    <div class="okei" style="background-image: url('9623507.jpg')">
+      <div class="didalemlain"></div>
+      <div class="didalem">
+        <span class="now-showing">NOW SHOWING</span>
+        <h1 style="text-align: left; font-size: 36px; margin-bottom: 10px;">A Minecraft Movie</h1>
+        <div style="margin-bottom: 10px;">
+          <span style="background-color: #EAB308; color: #121212; padding: 5px 8px; border-radius: 4px; margin-right: 10px; font-weight: bold;">★ 9.9</span>
+          <span style="margin-right: 10px;">101 min</span>
+          <span>2025</span>
+        </div>
+        <div style="margin-bottom: 15px;">
+          <span class="genre">Fantasy</span>
+          <span class="genre">Adventure</span>
+          <span class="genre">Adaptation</span>
+        </div>
+        <p style="color: #ccc; margin-bottom: 20px;">I... am STEVE</p>
+        <button class="book">Book Now</button>
+        <button class="watchtrailer">Watch Trailer</button>
+      </div>
+      </div>
+      <div id="movies">
+      <h2>Now Showing</h2>
+      <ul class="movies">
+        <li class="movie">
+          <div class="movie-poster">
+            <img class="poster" src="ee.jpg">
+            <div class="rating">★ 8.7</div>
+          </div>
+          <div class="movie-details">
+            <h3>Thunderbolts*</h3></br>
+            <div>
+              <span class="genre">Action</span>
+              <span class="genre">Crime-Fiction</span>
+            </div>
+            <button class="book">Book Now</button>
+          </div>
+        </li>
+        <li class="movie">
+          <div class="movie-poster">
+            <img class="poster" src="fd.jpg">
+            <div class="rating">★ 8.5</div>
+          </div>
+          <div class="movie-details">
+            <h3>Final Destination: Bloodlines</h3>
+            <div>
+              <span class="genre">Horror</span>
+              <span class="genre">Mystery</span>
+            </div>
+            <button class="book">Book Now</button>
+          </div>
+        </li>
+        <li class="movie">
+          <div class="movie-poster">
+            <img class="poster" src="mision.jpg">
+            <div class="rating">★ 7.9</div>
+          </div>
+          <div class="movie-details">
+            <h3>Mission Impossible: The Final Reckoning</h3>
+            <div>
+              <span class="genre">Action</span>
+              <span class="genre">Thriller</span>
+            </div>
+            <button class="book">Book Now</button>
+          </div>
+        </li>
+        <li class="movie">
+          <div class="movie-poster">
+            <img class="poster" src="jur.jpg">
+            <div class="rating">★ 8.3</div>
+          </div>
+          <div class="movie-details">
+            <h3>Jurassic World: Rebirth</h3></br>
+            <div>
+              <span class="genre">Fantasy</span>
+              <span class="genre">Action</span>
+            </div>
+            <button class="book">Book Now</button>
+          </div>
+        </li>
+      </ul>
+
+      <div id="movies2">
+      <h2>Coming Soon</h2>
+        <div class="coming-soon-card">
+          <img class="poster" style="height: 250px; width: 100%; object-fit: cover;" src="fantastic.jpg">
+          <div style="padding: 10px;">
+            <h3>The Fantastic Four: First Steps</h3>
+            <p style="color: #999; font-size: 14px;">July 25, 2025</p>
+            <a style="color: #B91C1C;">Set Reminder</a>
+          </div>
+        </div>
+        <div class="coming-soon-card">
+          <img class="poster" style="height: 250px; width: 100%; object-fit: cover;" src="f1.jpg">
+          <div style="padding: 10px;">
+            <h3>F1‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ ‎ </h3>
+            <p style="color: #999; font-size: 14px;">June 27, 2025</p>
+            <a style="color: #B91C1C;">Set Reminder</a>
+          </div>
+        </div>
+        <div class="coming-soon-card">
+          <img class="poster" style="height: 250px; width: 100%; object-fit: cover;" src="hotw.jpg">
+          <div style="padding: 10px;">
+            <h3>How To Train Your Dragon</h3>
+            <p style="color: #999; font-size: 14px;">June 13, 2025</p>
+            <a style="color: #B91C1C;">Set Reminder</a>
+          </div>
+        </div>
+        <div class="coming-soon-card">
+          <img class="poster" style="height: 250px; width: 100%; object-fit: cover;" src="karate.jpg">
+          <div style="padding: 10px;">
+            <h3>Karate Kid: Legends</h3>
+            <p style="color: #999; font-size: 14px;">May 30, 2025</p>
+            <a style="color: #B91C1C;">Set Reminder</a>
+          </div>
+        </div>
+      </div>
+    </br>
+  </br>
+</br>
+
+      <div id="offers">
+        <h2>Offers</h2>
+          <div class="offers">
+              <div class="offer" style="background-image: url('m.jpg');">
+                <div class="offer-overlay">
+                  <span class="ses" style="background-color: #EAB308; color: #121212;">PREMIUM OFFER</span>
+                  <h3 style="margin: 0 0 10px 0; font-size: 24px;">CINEMAPE Membership</h3>
+                  <p style="margin: 0 0 15px 0; color: #ccc;">Get exclusive benefits, free screenings and 20% off on all snacks</p>
+                  <button class="learn-more" style="width: fit-content;">Learn More</button>
+                </div>
+              </div>
+
+              <div class="offer" style="background-image: url('seat1.jpg')">
+                <div class="offer-overlay">
+                  <span class="ses" style="background-color: #0F766E; color: white;">LIMITED TIME</span>
+                  <h3 style="margin: 0 0 10px 0; font-size: 24px;">Weekday Special</h3>
+                  <p style="margin: 0 0 15px 0; color: #ccc;">All tickets 30% off Monday through Thursday</p>
+                  <button class="learn-more" style="width: fit-content;">Learn More</button>
+                </div>
+              </div>
+            </div>
+            <div class="offer-cards">
+              <div class="offer-card">
+                <div class="card-header">
+                  <h3 style="margin: 0;">Student Discounts</h3>
+                  <p style="margin: 5px 0 0 0; color: #999; font-size: 14px;">Valid student ID required</p>
+                </div>
+                <div class="card-body">
+                  <p style="color: #ccc;">Enjoy 20% off on all movie tickets with your valid student ID. Available all days of the week.</p>
+                </div>
+                <div class="card-footer">
+                  <button class="learn-more">View Details</button>
+                </div>
+              </div>
+              <div class="offer-card">
+                <div class="card-header">
+                  <h3 style="margin: 0;">Family Package</h3>
+                  <p style="margin: 5px 0 0 0; color: #999; font-size: 14px;">Perfect for weekend family outings</p>
+                </div>
+                <div class="card-body">
+                  <p style="color: #ccc;">2 adult tickets, 2 kids tickets, 2 medium popcorns, and 4 soft drinks at a special price.</p>
+                </div>
+                <div class="card-footer">
+                  <button class="learn-more">View Details</button>
+                </div>
+              </div>
+              <div class="offer-card">
+                <div class="card-header">
+                  <h3 style="margin: 0;">Senior Citizen Offers</h3>
+                  <p style="margin: 5px 0 0 0; color: #999; font-size: 14px;">Age 60 and above</p>
+                </div>
+                <div class="card-body">
+                  <p style="color: #ccc;">25% discount on movie tickets and concessions for seniors. Valid ID required at purchase.</p>
+                </div>
+                <div class="card-footer">
+                  <button class="learn-more">View Details</button>
+                </div>
+              </div>
+            </div>
+            <div class="membership-section">
+              <div class="membership-content">
+                <div class="membership-info">
+                  <span class="badge" style="background-color: #EAB308; color: #121212;">EXCLUSIVE BENEFITS</span>
+                  <h2 style="border-bottom: none; margin-bottom: 15px;">CINEMAPE Membership</h2>
+                  <p style="color: #ccc; margin-bottom: 20px;">
+                    Join our membership program and unlock a world of cinema benefits:
+                  </p>
+                  <div class="membership-benefit">
+                    <span style="color: #B91C1C; margin-right: 10px;">✓</span>
+                    <p style="margin: 0;">Earn points on every purchase</p>
+                  </div>
+                  <div class="membership-benefit">
+                    <span style="color: #B91C1C; margin-right: 10px;">✓</span>
+                    <p style="margin: 0;">Exclusive members-only previews and events</p>
+                  </div>
+                  <div class="membership-benefit">
+                    <span style="color: #B91C1C; margin-right: 10px;">✓</span>
+                    <p style="margin: 0;">20% discount on all concessions</p>
+                  </div>
+                  <div class="membership-benefit">
+                    <span style="color: #B91C1C; margin-right: 10px;">✓</span>
+                    <p style="margin: 0;">Faster check-in with dedicated members lane</p>
+                  </div>
+                  <div class="membership-benefit">
+                    <span style="color: #B91C1C; margin-right: 10px;">✓</span>
+                    <p style="margin: 0;">Free birthday ticket and concession item</p>
+                  </div>
+                  <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button class="learn-more" style="width: auto;">Join Now</button>
+                    <button style="background-color: transparent; color: white; border: 1px solid #363636; padding: 8px 16px; border-radius: 4px; cursor: pointer;">Learn More</button>
+                  </div>
+                </div>
+                <div class="membership-image" style="background-image: url('cut.jpg');"></div>
+              </div>
+            </div>
+            <div class="newsletter">
+              <h2 style="border-bottom: none; text-align: center;">Stay Updated on Latest Offers</h2>
+              <p style="color: #999; max-width: 600px; margin: 0 auto 20px auto;">
+                Subscribe to our newsletter to receive updates on exclusive deals, special promotions, and upcoming movie releases.
+              </p>
+              <form class="last">
+                <input type="email" placeholder="Your email address" class="email" style="flex: 1;">
+                <button class="learn-more" style="width: auto;">Subscribe</button>
+              </form>
+            </div>
+          </div>
+  </body>
+</html>
